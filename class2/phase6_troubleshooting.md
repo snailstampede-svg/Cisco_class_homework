@@ -1,10 +1,14 @@
 # Phase 6 Troubleshooting
+
 ## Fault introduced into my lab
+
 - Republic PC1 has mask 255.255.255.248 rather than 255.255.255.0 (its configured gateway is now outside its local subnet).
+
 ### Troubleshooting Steps
+
 1. Republic PC1 was sabotaged by changing its subnet mask to 255.255.255.248. The sabotage was intended to isolate Republic PC1 from its local subnet. The result however, was not achieved because RPC1 simply did an arp for its default gateway 10.10.10.1. This gateway responded with its MAC address and communications continued as if nothing had been changed.Republic PC1 having access to communicate with it's default gateway which is still active, means that communications outside its local subnet is still possible for RPC1.
 The ipconfig command, however will show that the subnet mask has been changed and this fault/misconfiguration can be corrected.
-2. C:\>ipconfig
+2. `C:\>ipconfig
 
 FastEthernet0 Connection:(default port)
 
@@ -52,4 +56,4 @@ Reply from 192.168.50.11: bytes=32 time<1ms TTL=127
 Ping statistics for 192.168.50.11:
     Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
 Approximate round trip times in milli-seconds:
-    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms`
